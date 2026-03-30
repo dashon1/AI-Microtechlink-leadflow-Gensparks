@@ -1,0 +1,57 @@
+generator client {
+    provider = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+    output = "/home/ubuntu/ai_microtechlink_lead_magnet/nextjs_space/node_modules/.prisma/client"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id        String   @id @default(uuid())
+  firstName String
+  lastName  String
+  email     String
+  prompt    String?
+  createdAt DateTime @default(now())
+  ipHash    String
+  
+  // Relations
+  reports    Report[]
+  executions Execution[]
+  
+  @@map("leads")
+}
+
+model Report {
+  id               String @id @default(uuid())
+  leadId           String
+  consultantText   String @db.Text
+  stylistHtml      String @db.Text
+  modelConsultant  String
+  modelStylist     String
+  durationMs       Int
+  tokensIn         Int
+  tokensOut        Int
+  
+  // Relations
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  
+  @@map("reports")
+}
+
+model Execution {
+  id         String    @id @default(uuid())
+  leadId     String
+  status     String
+  startedAt  DateTime
+  finishedAt DateTime?
+  error      String?
+  
+  // Relations
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  
+  @@map("executions")
+}

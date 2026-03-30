@@ -1,0 +1,262 @@
+"use client";
+import React, { useRef } from "react";
+import { useScroll, useTransform, motion, MotionValue } from "framer-motion";
+
+export const ContainerScroll = ({
+  titleComponent,
+  children,
+}: {
+  titleComponent: string | React.ReactNode;
+  children: React.ReactNode;
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+  });
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => {
+      window.removeEventListener("resize", checkMobile);
+    };
+  }, []);
+
+  const scaleDimensions = () => {
+    return isMobile ? [0.7, 0.9] : [1.05, 1];
+  };
+
+  const rotate = useTransform(scrollYProgress, [0, 1], [20, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], scaleDimensions());
+  const translate = useTransform(scrollYProgress, [0, 1], [0, -100]);
+
+  return (
+    <div
+      className="h-[60rem] md:h-[80rem] flex items-center justify-center relative p-2 md:p-20"
+      ref={containerRef}
+    >
+      <div
+        className="py-10 md:py-40 w-full relative"
+        style={{
+          perspective: "1000px",
+        }}
+      >
+        <Header translate={translate} titleComponent={titleComponent} />
+        <Card rotate={rotate} translate={translate} scale={scale}>
+          {children}
+        </Card>
+      </div>
+    </div>
+  );
+};
+
+export const Header = ({ translate, titleComponent }: any) => {
+  return (
+    <motion.div
+      style={{
+        translateY: translate,
+      }}
+      className="div max-w-5xl mx-auto text-center"
+    >
+      {titleComponent}
+    </motion.div>
+  );
+};
+
+export const Card = ({
+  rotate,
+  scale,
+  children,
+}: {
+  rotate: MotionValue<number>;
+  scale: MotionValue<number>;
+  translate: MotionValue<number>;
+  children: React.ReactNode;
+}) => {
+  return (
+    <motion.div
+      style={{
+        rotateX: rotate,
+        scale,
+        boxShadow:
+          "0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003",
+      }}
+      className="max-w-5xl -mt-12 mx-auto h-[30rem] md:h-[40rem] w-full border-4 border-[#6C6C6C] p-2 md:p-6 bg-[#222222] rounded-[30px] shadow-2xl"
+    >
+      <div className=" h-full w-full  overflow-hidden rounded-2xl bg-gray-100 dark:bg-zinc-900 md:rounded-2xl md:p-4 ">
+        {children}
+      </div>
+    </motion.div>
+  );
+};
+
+import { motion } from "framer-motion";
+import React, { useEffect, useRef } from "react";
+
+interface AnimatedGradientBackgroundProps {
+   /** 
+    * Initial size of the radial gradient, defining the starting width. 
+    * @default 110
+    */
+   startingGap?: number;
+
+   /**
+    * Enables or disables the breathing animation effect.
+    * @default false
+    */
+   Breathing?: boolean;
+
+   /**
+    * Array of colors to use in the radial gradient.
+    * Each color corresponds to a stop percentage in `gradientStops`.
+    * @default ["#0A0A0A", "#2979FF", "#FF80AB", "#FF6D00", "#FFD600", "#00E676", "#3D5AFE"]
+    */
+   gradientColors?: string[];
+
+   /**
+    * Array of percentage stops corresponding to each color in `gradientColors`.
+    * The values should range between 0 and 100.
+    * @default [35, 50, 60, 70, 80, 90, 100]
+    */
+   gradientStops?: number[];
+
+   /**
+    * Speed of the breathing animation. 
+    * Lower values result in slower animation.
+    * @default 0.02
+    */
+   animationSpeed?: number;
+
+   /**
+    * Maximum range for the breathing animation in percentage points.
+    * Determines how much the gradient "breathes" by expanding and contracting.
+    * @default 5
+    */
+   breathingRange?: number;
+
+   /**
+    * Additional inline styles for the gradient container.
+    * @default {}
+    */
+   containerStyle?: React.CSSProperties;
+
+   /**
+    * Additional class names for the gradient container.
+    * @default ""
+    */
+   containerClassName?: string;
+
+
+   /**
+    * Additional top offset for the gradient container form the top to have a more flexible control over the gradient.
+    * @default 0
+    */
+   topOffset?: number;
+}
+
+/**
+ * AnimatedGradientBackground
+ *
+ * This component renders a customizable animated radial gradient background with a subtle breathing effect.
+ * It uses `framer-motion` for an entrance animation and raw CSS gradients for the dynamic background.
+ *
+ *
+ * @param {AnimatedGradientBackgroundProps} props - Props for configuring the gradient animation.
+ * @returns JSX.Element
+ */
+const AnimatedGradientBackground: React.FC<AnimatedGradientBackgroundProps> = ({
+   startingGap = 125,
+   Breathing = false,
+   gradientColors = [
+      "#0A0A0A",
+      "#2979FF",
+      "#FF80AB",
+      "#FF6D00",
+      "#FFD600",
+      "#00E676",
+      "#3D5AFE"
+   ],
+   gradientStops = [35, 50, 60, 70, 80, 90, 100],
+   animationSpeed = 0.02,
+   breathingRange = 5,
+   containerStyle = {},
+   topOffset = 0,
+   containerClassName = "",
+}) => {
+
+
+
+   // Validation: Ensure gradientStops and gradientColors lengths match
+   if (gradientColors.length !== gradientStops.length) {
+      throw new Error(
+         `GradientColors and GradientStops must have the same length.
+     Received gradientColors length: ${gradientColors.length},
+     gradientStops length: ${gradientStops.length}`
+      );
+   }
+
+   const containerRef = useRef<HTMLDivElement | null>(null);
+
+   useEffect(() => {
+      let animationFrame: number;
+      let width = startingGap;
+      let directionWidth = 1;
+
+      const animateGradient = () => {
+         if (width >= startingGap + breathingRange) directionWidth = -1;
+         if (width <= startingGap - breathingRange) directionWidth = 1;
+
+         if (!Breathing) directionWidth = 0;
+         width += directionWidth * animationSpeed;
+
+         const gradientStopsString = gradientStops
+            .map((stop, index) => `${gradientColors[index]} ${stop}%`)
+            .join(", ");
+
+         const gradient = `radial-gradient(${width}% ${width+topOffset}% at 50% 20%, ${gradientStopsString})`;
+
+         if (containerRef.current) {
+            containerRef.current.style.background = gradient;
+         }
+
+         animationFrame = requestAnimationFrame(animateGradient);
+      };
+
+      animationFrame = requestAnimationFrame(animateGradient);
+
+      return () => cancelAnimationFrame(animationFrame); // Cleanup animation
+   }, [startingGap, Breathing, gradientColors, gradientStops, animationSpeed, breathingRange, topOffset]);
+
+   return (
+      <motion.div
+         key="animated-gradient-background"
+         initial={{
+            opacity: 0,
+            scale: 1.5,
+         }}
+         animate={{
+            opacity: 1,
+            scale: 1,
+            transition: {
+               duration: 2,
+               ease: [0.25, 0.1, 0.25, 1], // Cubic bezier easing
+             },
+         }}
+         className={`absolute inset-0 overflow-hidden ${containerClassName}`}
+      >
+         <div
+            ref={containerRef}
+            style={containerStyle}
+            className="absolute inset-0 transition-transform"
+         />
+      </motion.div>
+   );
+};
+
+export default AnimatedGradientBackground;
+
+use our logo

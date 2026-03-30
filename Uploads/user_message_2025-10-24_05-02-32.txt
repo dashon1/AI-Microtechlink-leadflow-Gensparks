@@ -1,0 +1,322 @@
+I need for you to build out this workflow that we have taken from YouTube that use base 44 app builder and n a n and use abacus AI to due all this with on this platform: Here’s a single JSON artifact
+https://youtu.be/tFFKuq2t0rI?si=Ko4LCVwiyY5OcRjX
+{
+"app": {
+"name": "AI Microtechlink Lead Magnet",
+"variant": "email_only_M0",
+"placeholders_to_replace": [
+"YOUR_WORKFLOW_HTTP_ENDPOINT",
+"CALENDLY_URL"
+],
+"design_enhancements": [
+"Animated gradient film in hero background",
+"Glassmorphism hero panel with subtle blur",
+"3D tilt benefit cards with micro-interactions",
+"Animated submit button with loading state",
+"Layered radial section dividers aligned to brand"
+],
+"brand": {
+"primary_hex": "#7ec8ff",
+"font_stack": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, Liberation Sans, sans-serif"
+},
+"pages": [
+{
+"route": "/",
+"title": "AI Microtechlink — Free AI Implementation Roadmap",
+"html": "<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>AI Microtechlink — Free AI Implementation Roadmap</title><style>:root{--brand:#7ec8ff;--ink:#0b2239;--ink2:#2a3b4f;--bg:#f7fbff;--white:#fff;--ring:rgba(126,200,255,.45);--shadow:0 10px 30px rgba(11,34,57,.08);--shadow2:0 20px 50px rgba(11,34,57,.12);--r:14px;--r2:10px;--maxw:1120px}*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,Liberation Sans,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.wrap{min-height:100dvh;display:flex;flex-direction:column}.hero{position:relative;overflow:hidden;padding:72px 20px 48px;background:radial-gradient(1200px 600px at 10% -10%,rgba(126,200,255,.25),transparent 60%),radial-gradient(1000px 500px at 100% 0%,rgba(84,166,255,.18),transparent 55%),linear-gradient(180deg,#f7fbff 0%,#f1f8ff 100%);isolation:isolate}.hero:after{content:"";position:absolute;inset:-10%;background:conic-gradient(from 0deg,rgba(126,200,255,.15),transparent 40%,rgba(126,200,255,.15));filter:blur(40px);animation:spin 20s linear infinite;z-index:-1;pointer-events:none}@keyframes spin{to{transform:rotate(360deg)}}.container{max-width:var(--maxw);margin:0 auto}.grid{display:grid;grid-template-columns:1.2fr .9fr;gap:36px;align-items:center}@media(max-width:960px){.grid{grid-template-columns:1fr;gap:28px}}.panel{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.6));backdrop-filter:saturate(160%) blur(8px);border:1px solid rgba(126,200,255,.35);border-radius:var(--r);box-shadow:var(--shadow);padding:28px}.kicker{color:var(--ink2);letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;font-weight:700;margin:0 0 .4rem 0}h1{font-size:clamp(1.8rem,1.2rem + 2.2vw,3rem);line-height:1.12;margin:.35rem 0 1rem}.lead{color:var(--ink2);font-size:clamp(1rem,.95rem + .3vw,1.15rem);line-height:1.6;margin:0 0 1.2rem}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}@media(max-width:960px){.benefits{grid-template-columns:1fr}}.card{background:var(--white);border-radius:var(--r2);box-shadow:var(--shadow);padding:18px 16px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;border:1px solid rgba(11,34,57,.06);transform-style:preserve-3d}.card:hover{transform:translateY(-6px) rotateX(1deg) rotateY(-1deg);box-shadow:var(--shadow2);border-color:var(--ring)}.card h3{margin:0 0 .35rem;font-size:1.05rem}.card p{margin:0;color:var(--ink2);line-height:1.5}form{display:grid;gap:12px}label{font-weight:600;font-size:.92rem;display:block;margin:.1rem 0 .25rem}input,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(11,34,57,.12);background:#fff;outline:none;transition:box-shadow .2s ease,border-color .2s ease;font-size:1rem}input:focus,textarea:focus{border-color:var(--ring);box-shadow:0 0 0 5px rgba(126,200,255,.18)}textarea{min-height:140px;resize:vertical}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}.btn{appearance:none;border:none;border-radius:999px;padding:12px 18px;cursor:pointer;background:linear-gradient(180deg,#8fd3ff,#63b7ff);color:#062037;font-weight:800;letter-spacing:.02em;box-shadow:0 8px 20px rgba(126,200,255,.4);transition:transform .15s ease,box-shadow .2s ease,opacity .2s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(126,200,255,.5)}.btn:active{transform:translateY(0) scale(.99)}.btn[aria-busy="true"]{opacity:.8;pointer-events:none;position:relative}.btn[aria-busy="true"]:after{content:"";width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;position:absolute;right:12px;top:50%;transform:translateY(-50%);animation:spin .8s linear infinite}.hint{color:var(--ink2);font-size:.88rem}.divider{height:64px;position:relative;overflow:hidden;margin:28px 0;background:radial-gradient(50% 150% at 50% -30%,rgba(126,200,255,.2),transparent 60%),radial-gradient(30% 100% at 80% 120%,rgba(126,200,255,.12),transparent 60%);mask-image:radial-gradient(120% 100% at 50% -40%,#000,transparent 65%)}footer{padding:36px 20px;color:var(--ink2);text-align:center;font-size:.92rem}a.cta{color:#063a5c;text-decoration:underline;text-underline-offset:3px}</style></head><body><div class="wrap"><header class="hero"><div class="container"><div class="grid"><section class="panel"><p class="kicker">AI Microtechlink</p><h1>AI Consulting — Get Your Free AI Implementation Roadmap</h1><p class="lead">Tell us about your process or problem. We’ll analyze it and email you a polished roadmap within 3–5 minutes, plus a clear next step to book a call.</p><div class="benefits"><div class="card"><h3>Actionable, Fast</h3><p>Concise phases A–C with quick wins, scalable plan, and long-term ideas.</p></div><div class="card"><h3>Quality You Can Skim</h3><p>Readable structure and ROI table—no fluff, just decisions.</p></div><div class="card"><h3>Frictionless</h3><p>Simple form, then your roadmap lands in your inbox in minutes.</p></div></div></section><section class="panel"><form id="lead-form" novalidate><label for="firstName">First Name</label><input id="firstName" name="firstName" type="text" required/><label for="lastName">Last Name</label><input id="lastName" name="lastName" type="text" required/><label for="email">Email</label><input id="email" name="email" type="email" required inputmode="email"/><label for="prompt">Describe your business process or problem</label><textarea id="prompt" name="prompt" placeholder="We triage 50+ support emails/day; want auto-drafts + tagging."></textarea><div class="actions"><button id="submitBtn" class="btn" type="submit">Get My Roadmap</button><span id="hint" class="hint">Expect your guide in 3–5 minutes.</span></div></form></section></div></div></header><div class="divider"></div><footer>Prefer to talk it through? <a class="cta" href="CALENDLY_URL" target="_blank" rel="noopener">Book a discovery call</a></footer></div><script>const endpoint="YOUR_WORKFLOW_HTTP_ENDPOINT";const form=document.getElementById("lead-form");const btn=document.getElementById("submitBtn");const hint=document.getElementById("hint");function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}form.addEventListener("submit",async(ev)=>{ev.preventDefault();const data=Object.fromEntries(new FormData(form).entries());if(!data.firstName||!data.lastName||!validEmail(data.email)){hint.textContent="Please complete all required fields with a valid email.";hint.style.color="#b03030";return}btn.setAttribute("aria-busy","true");hint.style.color="";hint.textContent="Submitting…";try{await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({firstName:data.firstName.trim(),lastName:data.lastName.trim(),email:data.email.trim(),prompt:(data.prompt||"").trim()})});window.location.href="/confirmation"}catch(err){window.location.href="/confirmation"}});</script></body></html>"
+},
+{
+"route": "/confirmation",
+"title": "AI Microtechlink — Thanks",
+"html": "<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Thanks — AI Microtechlink</title><style>body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,Liberation Sans,sans-serif;background:#f7fbff;color:#0b2239;display:grid;place-items:center;min-height:100dvh}.card{background:#fff;border:1px solid rgba(126,200,255,.35);border-radius:14px;box-shadow:0 10px 30px rgba(11,34,57,.08);max-width:720px;margin:20px;padding:28px;text-align:center}.cta{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:999px;background:linear-gradient(180deg,#8fd3ff,#63b7ff);color:#062037;text-decoration:none;font-weight:800;box-shadow:0 8px 20px rgba(126,200,255,.4)}</style></head><body><div class="card"><h1>Thanks — we’ve got it</h1><p>Expect your AI Implementation Roadmap in your inbox in about 3–5 minutes.</p><a class="cta" href="/">Back to home</a></div></body></html>"
+}
+]
+},
+"workflow": {
+"name": "Lead Magnet — Two-Agent Email Flow (Abacus AI / RouteLLM)",
+"trigger": {
+"type": "http",
+"method": "POST",
+"path": "/lead/submit",
+"respond_immediately": true,
+"response_json": {
+"ok": true,
+"message": "Processing"
+},
+"expected_fields": [
+"firstName",
+"lastName",
+"email",
+"prompt"
+]
+},
+"config_vars": {
+"CALENDLY_URL": "CALENDLY_URL",
+"BRAND_PRIMARY_HEX": "#7ec8ff",
+"RATE_LIMIT_MAX_PER_HOUR": 5,
+"CONSULTANT_MODEL": "openai/o3",
+"STYLIST_MODEL": "anthropic/claude-3-5-sonnet-2024-10-22"
+},
+"nodes": [
+{
+"id": "guardrail",
+"type": "function",
+"description": "Validate email and apply per-IP/email rate limit; compute ipHash",
+"inputs": [
+"request.body",
+"request.headers"
+],
+"outputs": [
+"allow",
+"reason",
+"ipHash"
+]
+},
+{
+"id": "create_lead",
+"type": "datastore.insert",
+"store": "Leads",
+"fields": [
+"firstName",
+"lastName",
+"email",
+"prompt",
+"createdAt",
+"ipHash"
+],
+"from": {
+"firstName": "request.body.firstName",
+"lastName": "request.body.lastName",
+"email": "request.body.email",
+"prompt": "request.body.prompt",
+"createdAt": "now()",
+"ipHash": "guardrail.ipHash"
+},
+"outputs": [
+"leadId"
+]
+},
+{
+"id": "agent_consultant",
+"type": "routellm.chat",
+"model": "{CONSULTANT_MODEL}",
+"system": "You are a senior AI automation consultant for AI Microtechlink. From a single user prompt, produce a concise, client-ready AI Implementation Roadmap with:\n- Problem diagnosis (current workflow, pain, time cost)\n- Inefficiencies (bullets)\n- Roadmap Phases:\n • Phase A (Quick Win/MVP, 1–2 days): triggers, minimal components, expected results\n • Phase B (Scalable Solution, 1–2 weeks): system components (knowledge base, unified processor, feedback loop, dashboard)\n • Phase C (Long-term Enhancements): private LLM, continuous learning, multi-channel, CRM integration, compliance\n- Estimated ROI table (label assumptions; keep numbers illustrative unless provided)\n- Implementation steps (5 bullets)\n- Close with: “If you’d like to take the next step, book a discovery call here: {CALENDLY_URL}”\nConstraints: Do not fabricate specific prices; if unknown, label as assumption. Keep it actionable and skimmable.",
+"user": "request.body.prompt",
+"outputs": [
+"consultantText",
+"tokensIn",
+"tokensOut",
+"latencyMs"
+]
+},
+{
+"id": "agent_stylist",
+"type": "routellm.chat",
+"model": "{STYLIST_MODEL}",
+"system": "Convert the provided consultation text into semantically structured, responsive HTML with:\n• <h1> title, <h2> section heads, readable paragraphs\n• Clean table markup for ROI\n• Consistent font stack; generous line-height; max-width container\n• Color accents aligned to #7ec8ff (AI Microtechlink light blue theme)\n• A final CTA block styled as a prominent button linking to {CALENDLY_URL}\n• No external CSS/JS; inline <style> only; no images\nOutput only a complete <!doctype html> document.",
+"user": "{agent_consultant.consultantText}",
+"outputs": [
+"stylistHtml"
+]
+},
+{
+"id": "send_email",
+"type": "email.send",
+"to": "request.body.email",
+"subject": "Your Free AI Implementation Roadmap — AI Microtechlink",
+"body_type": "html",
+"body": "{agent_stylist.stylistHtml}"
+},
+{
+"id": "persist_report",
+"type": "datastore.insert",
+"store": "Reports",
+"fields": [
+"leadId",
+"consultantText",
+"stylistHtml",
+"modelConsultant",
+"modelStylist",
+"durationMs",
+"tokensIn",
+"tokensOut"
+],
+"from": {
+"leadId": "create_lead.leadId",
+"consultantText": "agent_consultant.consultantText",
+"stylistHtml": "agent_stylist.stylistHtml",
+"modelConsultant": "{CONSULTANT_MODEL}",
+"modelStylist": "{STYLIST_MODEL}",
+"durationMs": "agent_consultant.latencyMs",
+"tokensIn": "agent_consultant.tokensIn",
+"tokensOut": "agent_consultant.tokensOut"
+}
+},
+{
+"id": "persist_execution",
+"type": "datastore.insert",
+"store": "Executions",
+"fields": [
+"leadId",
+"status",
+"startedAt",
+"finishedAt",
+"error"
+],
+"from": {
+"leadId": "create_lead.leadId",
+"status": "success",
+"startedAt": "workflow.startedAt",
+"finishedAt": "now()",
+"error": "null"
+}
+}
+],
+"error_handling": {
+"on_error": [
+{
+"type": "datastore.insert",
+"store": "Executions",
+"fields": [
+"leadId",
+"status",
+"startedAt",
+"finishedAt",
+"error"
+],
+"from": {
+"leadId": "create_lead.leadId",
+"status": "error",
+"startedAt": "workflow.startedAt",
+"finishedAt": "now()",
+"error": "error.message"
+}
+}
+],
+"fallback_email": {
+"enabled": true,
+"to": "request.body.email",
+"subject": "We received your request — AI Microtechlink",
+"body_text": "Thanks for your submission. We’re finalizing your roadmap and will follow up shortly."
+}
+}
+},
+"datastores": [
+{
+"name": "Leads",
+"schema": [
+{
+"name": "id",
+"type": "string",
+"auto": "uuid"
+},
+{
+"name": "firstName",
+"type": "string"
+},
+{
+"name": "lastName",
+"type": "string"
+},
+{
+"name": "email",
+"type": "string"
+},
+{
+"name": "prompt",
+"type": "string"
+},
+{
+"name": "createdAt",
+"type": "datetime"
+},
+{
+"name": "ipHash",
+"type": "string"
+}
+],
+"retention_days": 30
+},
+{
+"name": "Reports",
+"schema": [
+{
+"name": "id",
+"type": "string",
+"auto": "uuid"
+},
+{
+"name": "leadId",
+"type": "string"
+},
+{
+"name": "consultantText",
+"type": "string"
+},
+{
+"name": "stylistHtml",
+"type": "string"
+},
+{
+"name": "modelConsultant",
+"type": "string"
+},
+{
+"name": "modelStylist",
+"type": "string"
+},
+{
+"name": "durationMs",
+"type": "number"
+},
+{
+"name": "tokensIn",
+"type": "number"
+},
+{
+"name": "tokensOut",
+"type": "number"
+}
+],
+"retention_days": 30
+},
+{
+"name": "Executions",
+"schema": [
+{
+"name": "id",
+"type": "string",
+"auto": "uuid"
+},
+{
+"name": "leadId",
+"type": "string"
+},
+{
+"name": "status",
+"type": "string"
+},
+{
+"name": "startedAt",
+"type": "datetime"
+},
+{
+"name": "finishedAt",
+"type": "datetime"
+},
+{
+"name": "error",
+"type": "string"
+}
+],
+"retention_days": 30
+}
+],
+"notes": {
+"how_to_use": [
+"Paste app.pages[0].html into the root page of your Abacus AI Web App.",
+"Paste app.pages[1].html into a /confirmation page.",
+"Create the workflow with the nodes listed here and set credentials for RouteLLM and email.",
+"Replace YOUR_WORKFLOW_HTTP_ENDPOINT and CALENDLY_URL in both HTML and workflow config.",
+"Authenticate your email domain (SPF/DKIM/DMARC) and run seed tests to confirm inbox placement."
+],
